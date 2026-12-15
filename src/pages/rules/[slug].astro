@@ -1,0 +1,106 @@
+---
+import Base from '../../layouts/Base.astro'
+import { chapter, chapters, neighbours } from '../../lib/srd'
+
+export function getStaticPaths() {
+  return chapters().map(({ slug }) => ({ params: { slug } }))
+}
+
+const { slug } = Astro.params
+const page = chapter(slug)
+const { previous, next } = neighbours(slug)
+const { Content } = page
+const toc = page.headings.filter((heading) => heading.depth === 2)
+const description = `${page.title}: ${page.text.slice(0, 150).replace(/\s\S*$/, '')}…`
+---
+<Base title={page.title} description={description}>
+  <div class="wrap page">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="/rules/">Rules</a> <span aria-hidden="true">/</span> {page.group}
+    </nav>
+    <div class="layout">
+      {toc.length > 1 && (
+        <aside aria-label="On this page">
+          <p class="eyebrow">On this page</p>
+          <ol>
+            {toc.map((heading) => (
+              <li><a href={`#${heading.slug}`}>{heading.text}</a></li>
+            ))}
+          </ol>
+        </aside>
+      )}
+      <article class="prose">
+        <h1>{page.title}</h1>
+        <Content />
+        <p class="source">
+          Source: <a href={page.source}>{page.title}, Blades in the Dark SRD</a> (CC BY 3.0, One Seven Design).
+        </p>
+        <nav class="pager" aria-label="Chapters">
+          {previous && <a rel="prev" href={`/rules/${previous.slug}/`}>← {previous.title}</a>}
+          {next && <a rel="next" href={`/rules/${next.slug}/`}>{next.title} →</a>}
+        </nav>
+      </article>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .page {
+    padding-block: 2rem 4rem;
+  }
+  .crumbs {
+    font-size: 0.875rem;
+    color: var(--st-ink-subtle);
+  }
+  .layout {
+    display: grid;
+    gap: 2rem 3rem;
+    align-items: start;
+  }
+  @media (min-width: 64rem) {
+    .layout {
+      grid-template-columns: minmax(0, 1fr) 15rem;
+    }
+    aside {
+      grid-column: 2;
+      grid-row: 1;
+    }
+  }
+  article {
+    min-width: 0;
+  }
+  h1 {
+    font-size: 3.25rem;
+    margin: 0.5rem 0 1.5rem;
+  }
+  aside {
+    background: var(--st-raised);
+    border: 1px solid var(--st-line);
+    border-radius: var(--st-radius-lg);
+    padding: 1rem 1.25rem;
+  }
+  aside ol {
+    margin: 0.5rem 0 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 0.25rem;
+    font-size: 0.9375rem;
+  }
+  .source {
+    margin-top: 3rem;
+    font-size: 0.875rem;
+    color: var(--st-ink-subtle);
+  }
+  .pager {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--st-line);
+  }
+  .pager [rel='next'] {
+    margin-left: auto;
+  }
+</style>

@@ -1,0 +1,172 @@
+/*
+ * scoundrel.town's look: dark grey ground, grey panels, one orange. It fills
+ * the kit's --st-* roles (kithtown/ui reads only those) and the site's own
+ * classes read the same roles, so there is one palette.
+ */
+@import "@fontsource/barlow-condensed/600.css";
+@import "@fontsource/barlow-condensed/700.css";
+@import "@fontsource/inter/400.css";
+@import "@fontsource/inter/500.css";
+@import "@fontsource/inter/600.css";
+@import "@fontsource/jetbrains-mono/500.css";
+
+:root {
+  color-scheme: dark;
+  --st-ground: #1b1c1e;
+  --st-raised: #232427;
+  --st-sunken: #161719;
+  --st-overlay: rgb(0 0 0 / 0.6);
+  --st-line: #3a3c40;
+  --st-line-strong: #55585e;
+  --st-ink: #f2f0eb;
+  --st-ink-muted: #d6d4cf;
+  --st-ink-subtle: #a3a19b;
+  --st-brand: #f08a3c;
+  --st-on-brand: #1b1c1e;
+  --st-accent: #f08a3c;
+  --st-danger: #ff8a7a;
+  --st-on-danger: #1b1c1e;
+  --st-success: #9fd8a8;
+  --st-warning: #f0c060;
+  --st-focus: #ffa864;
+  --st-shadow: 0 8px 28px rgb(0 0 0 / 0.45);
+  --st-texture: none;
+  --st-font-body: "Inter", system-ui, sans-serif;
+  --st-font-display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --st-font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --st-radius: 6px;
+  --st-radius-lg: 10px;
+
+  /* The site's own: a panel a step up from the ground. */
+  --panel: #2a2b2e;
+  --measure: 72ch;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--st-ground);
+  color: var(--st-ink-muted);
+  font-family: var(--st-font-body);
+  font-size: 100%;
+  line-height: 1.6;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+a {
+  color: var(--st-brand);
+}
+a:hover {
+  color: var(--st-focus);
+}
+:focus-visible {
+  outline: 2px solid var(--st-focus);
+  outline-offset: 2px;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--st-font-display);
+  color: var(--st-ink);
+  line-height: 1.1;
+  font-weight: 700;
+}
+
+.eyebrow {
+  margin: 0;
+  font-family: var(--st-font-mono);
+  font-size: 0.8125rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--st-brand);
+}
+
+.skip {
+  position: absolute;
+  left: -999px;
+}
+.skip:focus {
+  left: 1rem;
+  top: 1rem;
+  z-index: 10;
+  padding: 0.5rem 1rem;
+  background: var(--st-brand);
+  color: var(--st-on-brand);
+}
+
+.wrap {
+  width: 100%;
+  max-width: 75rem;
+  margin: 0 auto;
+  padding-inline: 1.5rem;
+}
+
+/* Rules text, as the SRD writes it. */
+.prose {
+  max-width: var(--measure);
+}
+.prose h2 {
+  font-size: 2rem;
+  margin: 2.5rem 0 0.75rem;
+}
+.prose h3 {
+  font-size: 1.5rem;
+  margin: 2rem 0 0.5rem;
+}
+.prose h4 {
+  font-size: 1.25rem;
+}
+.prose strong {
+  color: var(--st-ink);
+}
+.prose .term {
+  font-weight: 600;
+  color: var(--st-ink);
+  font-variant: small-caps;
+  letter-spacing: 0.02em;
+}
+.prose blockquote {
+  margin: 1.25rem 0;
+  padding: 0.75rem 1.25rem;
+  background: var(--panel);
+  border-radius: var(--st-radius-lg);
+  color: var(--st-ink-muted);
+}
+.prose table {
+  display: block;
+  overflow-x: auto;
+  border-collapse: collapse;
+  margin: 1.25rem 0;
+  font-size: 0.9375rem;
+}
+.prose th,
+.prose td {
+  padding: 0.5rem 0.75rem;
+  border-bottom: 1px solid var(--st-line);
+  text-align: left;
+  vertical-align: top;
+}
+.prose th {
+  font-family: var(--st-font-mono);
+  font-size: 0.8125rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--st-ink-subtle);
+}
+.prose ul,
+.prose ol {
+  padding-left: 1.25rem;
+}

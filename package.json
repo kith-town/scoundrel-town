@@ -1,0 +1,42 @@
+{
+  "name": "scoundrel-town",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "packageManager": "bun@1.4.4",
+  "license": "SEE LICENSE IN LICENSE.md",
+  "scripts": {
+    "prepare": "[ -z \"$CI\" ] && [ -d .git ] && bunx lefthook install || true",
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "wrangler dev",
+    "typecheck": "astro sync && tsc --noEmit",
+    "lint": "biome lint .",
+    "format": "biome format --write .",
+    "test": "bun test tests",
+    "check": "bun node_modules/.bin/kithtown gates --jobs=1",
+    "srd:import": "bun tools/srd-import.ts"
+  },
+  "dependencies": {
+    "@fontsource/barlow-condensed": "5.3.1",
+    "@fontsource/inter": "5.3.1",
+    "@fontsource/jetbrains-mono": "5.3.1",
+    "@lit-labs/ssr": "4.1.0",
+    "@randsum/ui": "0.7.0",
+    "kithtown": "2.3.0"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.5.10",
+    "@types/node": "26.2.0",
+    "@types/turndown": "5.0.6",
+    "astro": "7.4.10",
+    "bun-types": "1.4.2",
+    "jrvs-works-ci": "github:jrvs-works/ci#v1",
+    "lefthook": "2.1.10",
+    "node-html-parser": "9.0.18",
+    "turndown": "7.2.5",
+    "turndown-plugin-gfm": "1.0.2",
+    "typescript": "7.0.2",
+    "wrangler": "4.147.0"
+  }
+}
