@@ -37,6 +37,6 @@
     "turndown": "7.2.5",
     "turndown-plugin-gfm": "1.0.2",
     "typescript": "7.0.2",
-    "wrangler": "4.147.0"
+    "wrangler": "4.171.0"
   }
 }
