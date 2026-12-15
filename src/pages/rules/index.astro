@@ -1,0 +1,61 @@
+---
+import Base from '../../layouts/Base.astro'
+import { grouped } from '../../lib/srd'
+---
+<Base title="Rules" description="Every chapter of the Blades in the Dark SRD, the rules of Forged in the Dark games.">
+  <div class="wrap page">
+    <p class="eyebrow">Reference</p>
+    <h1>The rules</h1>
+    <p class="lead">The Blades in the Dark SRD in full, chapter by chapter, in its own order.</p>
+    <div class="groups">
+      {grouped().map(({ group, chapters }) => (
+        <section aria-labelledby={`g-${chapters[0]?.slug}`}>
+          <h2 id={`g-${chapters[0]?.slug}`}>{group}</h2>
+          <ol>
+            {chapters.map((chapter) => (
+              <li><a href={`/rules/${chapter.slug}/`}>{chapter.title}</a></li>
+            ))}
+          </ol>
+        </section>
+      ))}
+    </div>
+  </div>
+</Base>
+
+<style>
+  .page {
+    padding-block: 3rem 4rem;
+  }
+  h1 {
+    font-size: 3.5rem;
+    margin: 0.25rem 0 0.5rem;
+  }
+  .lead {
+    margin: 0 0 2.5rem;
+    font-size: 1.125rem;
+    color: var(--st-ink-subtle);
+  }
+  .groups {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    gap: 1.25rem;
+  }
+  section {
+    background: var(--st-raised);
+    border: 1px solid var(--st-line);
+    border-top: 3px solid var(--st-brand);
+    border-radius: var(--st-radius-lg);
+    padding: 1.25rem 1.5rem;
+  }
+  h2 {
+    margin: 0 0 0.75rem;
+    font-size: 1.75rem;
+  }
+  ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 0.25rem;
+  }
+</style>

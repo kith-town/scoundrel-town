@@ -1,0 +1,143 @@
+---
+import '../styles/global.css'
+import RollsBy from '@randsum/ui/astro/rolls-by'
+import Footer from 'kithtown/ui/astro/footer'
+
+interface Props {
+  title: string
+  description: string
+  /** A page that is no destination of its own (not found): kept out of search engines. */
+  noindex?: boolean
+}
+const { title, description, noindex = false } = Astro.props
+const { pathname } = Astro.url
+const canonical = new URL(pathname, Astro.site).href
+const pageTitle =
+  pathname === '/' ? 'scoundrel.town · Forged in the Dark rules' : `${title} · scoundrel.town`
+
+/* Every Kith.town game site reads Reference, Build, Campaigns. Build and
+   Campaigns come in the next stages (docs/PLAN.md); until then they say so. */
+const top = pathname.split('/').filter(Boolean)[0]
+const sections = [
+  { href: '/rules/', label: 'Reference', here: top === 'rules' },
+  { href: '/build/', label: 'Build', here: top === 'build' },
+  { href: '/campaigns/', label: 'Campaigns', here: top === 'campaigns' },
+]
+const footerLinks = [
+  { href: '/rules/', label: 'Rules' },
+  { href: '/license/', label: 'License' },
+]
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:site_name" content="scoundrel.town" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta name="twitter:card" content="summary" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap inner">
+        <a class="lockup" href="/">scoundrel<span class="dot">.</span>town</a>
+        <nav aria-label="Sections">
+          {sections.map(({ href, label, here }) => (
+            <a href={href} aria-current={here ? (pathname === href ? 'page' : 'true') : undefined}>{label}</a>
+          ))}
+        </nav>
+      </div>
+    </header>
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <Footer class="site-footer" label="Site">
+      {footerLinks.map(({ href, label }) => (
+        <a href={href} aria-current={pathname === href ? 'page' : undefined}>{label}</a>
+      ))}
+      <div slot="note" class="legal">
+        <p>
+          This work is based on Blades in the Dark (found at{' '}
+          <a href="http://www.bladesinthedark.com/">http://www.bladesinthedark.com/</a>), product of One Seven
+          Design, developed and authored by John Harper, and licensed for our use under the{' '}
+          <a href="http://creativecommons.org/licenses/by/3.0/">Creative Commons Attribution 3.0 Unported license</a>.
+        </p>
+        <p>
+          Blades in the Dark™ is a trademark of One Seven Design. scoundrel.town is an independent project, not
+          affiliated with or endorsed by One Seven Design.
+        </p>
+      </div>
+      <RollsBy slot="stamps" />
+    </Footer>
+  </body>
+</html>
+
+<style>
+  .site-header {
+    border-bottom: 1px solid var(--st-line);
+    background: var(--st-raised);
+  }
+  .inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 2rem;
+    padding-block: 0.75rem;
+  }
+  .lockup {
+    font-family: var(--st-font-display);
+    font-weight: 700;
+    font-size: 1.875rem;
+    letter-spacing: 0.02em;
+    color: var(--st-ink);
+    text-decoration: none;
+  }
+  .dot {
+    color: var(--st-brand);
+  }
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.5rem;
+  }
+  nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--st-ink);
+    font-weight: 500;
+    text-decoration: none;
+    border-bottom: 2px solid transparent;
+  }
+  nav a:hover,
+  nav a[aria-current] {
+    border-bottom-color: var(--st-brand);
+  }
+  main {
+    flex: 1 0 auto;
+    width: 100%;
+  }
+  main:focus {
+    outline: none;
+  }
+  :global(st-footer.site-footer) {
+    border-top: 1px solid var(--st-line);
+    background: var(--st-raised);
+  }
+  .legal p {
+    margin: 0 0 0.5rem;
+    max-width: 70ch;
+    font-size: 0.8125rem;
+    color: var(--st-ink-subtle);
+  }
+</style>
