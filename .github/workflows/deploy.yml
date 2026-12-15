@@ -3,7 +3,7 @@
 #
 # It runs the shared Deploy from jrvs-works/ci: only main's green head ships,
 # one deploy at a time, and the Cloudflare credentials come from the
-# 1Password Environment still named srd-town-ci (kith-town org secret OP_SERVICE_ACCOUNT_TOKEN,
+# 1Password Environment kith-town-ci (kith-town org secret OP_SERVICE_ACCOUNT_TOKEN,
 # org variable OP_ENVIRONMENT_ID). There is no manual trigger: to redeploy, re-run
 # the last green Deploy run. Like every workflow_run trigger, this file is read
 # from main.
