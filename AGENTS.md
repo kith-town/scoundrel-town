@@ -12,9 +12,12 @@ the `scoundrel-town` Worker. [`docs/PLAN.md`](docs/PLAN.md) has the stages.
 
 - Never put "Blades in the Dark" in the site's name or a page title, never use
   the Blades or One Seven Design logos, and never imply endorsement.
-- Never add anything that is not in the Blades in the Dark SRD: no named
-  playbooks, crew types, factions, Duskwall or Doskvol, art or maps. The SRD
-  is engine plus blank templates; packs are written by users.
+- Never add Blades in the Dark content that is not in its SRD: none of its
+  playbooks, crew types, factions, items, Duskwall or Doskvol, art or maps.
+  The SRD is engine plus blank templates; packs are written by users. The one
+  pack we ship, the starter pack (`src/build/starter.ts`), names playbooks and
+  crew types of our own and quotes only the SRD's example abilities and
+  upgrades, read out of `src/srd/`.
 - Never hand-edit `src/srd/`: `bun run srd:import` writes it from the official
   SRD pages (cached in `cache/`, gitignored). Keep the CC BY 3.0 attribution
   in the footer and on `/license/`.
