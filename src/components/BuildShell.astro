@@ -1,0 +1,28 @@
+---
+/**
+ * A Build page: the layout, the data the client reads (starter pack, general
+ * upgrades) as inert JSON, and #app, which the page's own script fills.
+ */
+import { GENERAL_UPGRADES, STARTER_PACK } from '../build/data'
+import Base from '../layouts/Base.astro'
+import '../styles/build.css'
+
+interface Props {
+  title: string
+  description: string
+  noindex?: boolean
+}
+const { title, description, noindex = false } = Astro.props
+const json = JSON.stringify({ starter: STARTER_PACK, general: GENERAL_UPGRADES }).replace(
+  /</g,
+  '\\u003c',
+)
+---
+<Base title={title} description={description} noindex={noindex}>
+  <div class="wrap build">
+    <script is:inline type="application/json" id="build-data" set:html={json}></script>
+    <slot />
+    <noscript><p>Build runs in your browser and needs JavaScript.</p></noscript>
+    <div id="app"></div>
+  </div>
+</Base>
