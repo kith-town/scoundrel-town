@@ -38,8 +38,9 @@ export function param(name: string): string | null {
 }
 
 /** A link to a Build page for one saved thing. */
-export function href(page: 'pack' | 'character' | 'crew', id: string): string {
-  return `/build/${page}/?id=${encodeURIComponent(id)}`
+export function href(page: 'pack' | 'character' | 'crew' | 'campaign', id: string): string {
+  const section = page === 'campaign' ? 'campaigns' : 'build'
+  return `/${section}/${page}/?id=${encodeURIComponent(id)}`
 }
 
 /**

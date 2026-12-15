@@ -30,7 +30,10 @@ function keep(value: Shared): string {
   }
   const crew = { ...value.crew, id: newId(), packId }
   store.save('crews', crew)
-  return href('crew', crew.id)
+  if (value.kind === 'crew') return href('crew', crew.id)
+  const campaign = { ...value.campaign, id: newId(), packId, crewId: crew.id }
+  store.save('campaigns', campaign)
+  return href('campaign', campaign.id)
 }
 
 function summary(value: Shared): TemplateResult {
@@ -46,6 +49,9 @@ function summary(value: Shared): TemplateResult {
     return html`<h1>${value.character.name || 'A scoundrel'}</h1>
       <p>${playbook?.name ?? 'A playbook'} from the pack ${value.pack.name}.</p>`
   }
+  if (value.kind === 'campaign')
+    return html`<h1>${value.campaign.name || 'A campaign'}</h1>
+      <p>The crew ${value.crew.name || 'without a name'}, playing the pack ${value.pack.name}.</p>`
   const crewType = value.pack.crewTypes.find((item) => item.id === value.crew.crewTypeId)
   return html`<h1>${value.crew.name || 'A crew'}</h1>
     <p>${crewType?.name ?? 'A crew type'} from the pack ${value.pack.name}.</p>`

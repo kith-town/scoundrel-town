@@ -2,6 +2,7 @@
  * Build keeps everything in this browser's localStorage: nothing leaves it
  * except in a share link the player makes. Each kind is one JSON list.
  */
+import { asCampaign, type Campaign } from '../campaigns/model'
 import type { Character, Crew, Pack } from './model'
 import { asCharacter, asCrew, asPack } from './model'
 
@@ -9,6 +10,14 @@ interface Kinds {
   packs: Pack
   characters: Character
   crews: Crew
+  campaigns: Campaign
+}
+
+const PARSE: { [K in keyof Kinds]: (item: unknown) => Kinds[K] | undefined } = {
+  packs: asPack,
+  characters: asCharacter,
+  crews: asCrew,
+  campaigns: asCampaign,
 }
 
 const KEY = (kind: keyof Kinds): string => `scoundrel.town/${kind}`
@@ -17,9 +26,8 @@ function read<K extends keyof Kinds>(kind: K): Kinds[K][] {
   try {
     const value: unknown = JSON.parse(localStorage.getItem(KEY(kind)) ?? '[]')
     if (!Array.isArray(value)) return []
-    const parse: (item: unknown) => Kinds[keyof Kinds] | undefined =
-      kind === 'packs' ? asPack : kind === 'characters' ? asCharacter : asCrew
-    return value.map(parse).filter((item) => item !== undefined) as Kinds[K][]
+    const parse: (item: unknown) => Kinds[K] | undefined = PARSE[kind]
+    return value.map(parse).filter((item): item is Kinds[K] => item !== undefined)
   } catch {
     return []
   }

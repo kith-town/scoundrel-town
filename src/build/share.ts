@@ -1,8 +1,9 @@
 /**
- * Share links carry a pack, character or crew in the URL fragment,
+ * Share links carry a pack, character, crew or campaign in the URL fragment,
  * deflated and base64url-encoded, so it never reaches a server. A character
  * or crew travels with its pack, so the link works for someone without it.
  */
+import { asCampaign, type Campaign } from '../campaigns/model'
 import type { Character, Crew, Pack } from './model'
 import { asCharacter, asCrew, asPack } from './model'
 
@@ -10,6 +11,7 @@ export type Shared =
   | { kind: 'pack'; pack: Pack }
   | { kind: 'character'; pack: Pack; character: Character }
   | { kind: 'crew'; pack: Pack; crew: Crew }
+  | { kind: 'campaign'; pack: Pack; crew: Crew; campaign: Campaign }
 
 async function pipe(
   bytes: Uint8Array,
@@ -45,8 +47,10 @@ export async function decode(fragment: string): Promise<Shared | undefined> {
     if (value.kind === 'pack') return { kind: 'pack', pack }
     const character = value.kind === 'character' ? asCharacter(value.character) : undefined
     if (character) return { kind: 'character', pack, character }
-    const crew = value.kind === 'crew' ? asCrew(value.crew) : undefined
-    if (crew) return { kind: 'crew', pack, crew }
+    const crew = value.kind === 'crew' || value.kind === 'campaign' ? asCrew(value.crew) : undefined
+    if (crew && value.kind === 'crew') return { kind: 'crew', pack, crew }
+    const campaign = value.kind === 'campaign' ? asCampaign(value.campaign) : undefined
+    if (crew && campaign) return { kind: 'campaign', pack, crew, campaign }
     return undefined
   } catch {
     return undefined
