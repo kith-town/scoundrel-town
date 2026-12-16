@@ -40,6 +40,13 @@ bun run check --fast # pre-push
 bun run srd:import [--cached]
 ```
 
+## Agent tooling
+
+`.claude/settings.json` enables the `kithtown` Claude Code plugin from
+kith-town/kith-town (shared agents, skills, hooks and baseline permissions);
+`.claude/generated-paths` adds `src/srd/` to the files its hook keeps agents
+from hand-editing.
+
 ## Before you push
 
 Run `bun run check`, then `/code-review` in Claude Code until it passes, then
