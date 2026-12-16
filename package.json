@@ -23,11 +23,12 @@
     "@fontsource/jetbrains-mono": "5.3.1",
     "@lit-labs/ssr": "4.1.0",
     "@randsum/ui": "0.7.0",
-    "kithtown": "2.12.0",
+    "kithtown": "2.15.0",
     "lit-html": "3.3.3"
   },
   "devDependencies": {
     "@biomejs/biome": "2.5.10",
+    "@resvg/resvg-js": "2.6.2",
     "@types/node": "26.2.0",
     "@types/turndown": "5.0.6",
     "astro": "7.4.10",
@@ -35,6 +36,7 @@
     "jrvs-works-ci": "github:jrvs-works/ci#v1",
     "lefthook": "2.1.10",
     "node-html-parser": "9.0.18",
+    "satori": "0.64.3",
     "turndown": "7.2.5",
     "turndown-plugin-gfm": "1.0.2",
     "typescript": "7.0.2",
