@@ -1,0 +1,6 @@
+# Generated files the kithtown plugin's guard-generated hook blocks, on top of
+# its defaults (lockfiles, dist/, *.generated.*). One pattern per line, matched
+# against /<path in the repo>.
+
+# The SRD as Markdown: `bun run srd:import` writes it from the official pages.
+/src/srd/*
