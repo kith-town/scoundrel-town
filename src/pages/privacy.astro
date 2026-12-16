@@ -1,0 +1,54 @@
+---
+// /privacy: what scoundrel.town handles (no accounts, no cookies; Build keeps
+// your playbooks and crews in this browser, src/build/store.ts), then the
+// sections every Kith.town family site says the same way (kithtown's
+// privacyBasics). Keep it true to the code as accounts or campaigns arrive.
+import { privacyBasics } from 'kithtown'
+import Base from '../layouts/Base.astro'
+
+const CONTACT = 'scoundrel@alxjrvs.com'
+const basics = privacyBasics({ site: 'scoundrel.town', contact: CONTACT, signIn: 'none' })
+---
+<Base title="Privacy" description="What scoundrel.town handles about you: no accounts, no cookies, no analytics, and what Build keeps in your browser.">
+  <div class="wrap page prose">
+    <p class="eyebrow">Privacy</p>
+    <h1>Privacy</h1>
+    <p>Last updated 16 December 2026.</p>
+    <p>
+      <strong>Short version:</strong> scoundrel.town has no accounts, no cookies, no analytics, no ads and no
+      third-party scripts. What you make in Build stays in your own browser, and we never see it.
+    </p>
+
+    <h2 id="what-it-handles">What it handles</h2>
+    <ul>
+      <li>
+        <strong>Page requests.</strong> Every page is a static file served by Cloudflare, which sees each request as
+        any web host does (the address, your IP address and browser) and keeps operational logs for a few days at
+        most. scoundrel.town keeps no logs of its own.
+      </li>
+      <li>
+        <strong>Build.</strong> The playbooks and crews you make are kept in your browser's own storage
+        (<code>localStorage</code>), on your device. They are never sent anywhere. Clear this site's data in your
+        browser to remove them.
+      </li>
+      <li>
+        <strong>Search</strong> loads the site's own search index from scoundrel.town; what you type never leaves
+        the page.
+      </li>
+      <li>
+        <strong>Links out</strong> to the Blades in the Dark SRD, GitHub and other family sites take you to those
+        sites, under their own policies.
+      </li>
+    </ul>
+
+    {
+      basics.map(section => (
+        <>
+          <h2 id={section.id}>{section.heading}</h2>
+          {section.paragraphs.map(line => <p>{line}</p>)}
+          {section.items ? <ul>{section.items.map(item => <li>{item}</li>)}</ul> : null}
+        </>
+      ))
+    }
+  </div>
+</Base>
